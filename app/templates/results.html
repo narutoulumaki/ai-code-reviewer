@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Review Results — AI Code Reviewer{% endblock %}
+
+{% block content %}
+<section class="results-header">
+    <div class="results-header__top">
+        <h1 class="results-header__title">Review Results</h1>
+        <div class="results-header__meta">
+            <span class="meta-badge meta-badge--lang">{{ language }}</span>
+            <span class="meta-badge meta-badge--depth">{{ review_depth }}</span>
+        </div>
+    </div>
+    <a href="/" class="btn btn--outline" id="review-another-btn">
+        ← Review Another
+    </a>
+</section>
+
+<!-- Summary card -->
+<div class="summary-card">
+    <div class="summary-card__header">
+        <h2 class="summary-card__title">📋 Summary</h2>
+        <span class="summary-card__total">
+            {{ review.total_issues }} issue{{ 's' if review.total_issues != 1 else '' }} found
+        </span>
+    </div>
+    <p class="summary-card__text">{{ review.summary }}</p>
+
+    {% if review.total_issues > 0 %}
+    <div class="severity-bar">
+        {% if review.issue_counts.critical > 0 %}
+        <div class="severity-bar__segment severity-bar__segment--critical"
+             style="flex: {{ review.issue_counts.critical }};"
+             title="Critical: {{ review.issue_counts.critical }}">
+            {{ review.issue_counts.critical }}
+        </div>
+        {% endif %}
+        {% if review.issue_counts.high > 0 %}
+        <div class="severity-bar__segment severity-bar__segment--high"
+             style="flex: {{ review.issue_counts.high }};"
+             title="High: {{ review.issue_counts.high }}">
+            {{ review.issue_counts.high }}
+        </div>
+        {% endif %}
+        {% if review.issue_counts.medium > 0 %}
+        <div class="severity-bar__segment severity-bar__segment--medium"
+             style="flex: {{ review.issue_counts.medium }};"
+             title="Medium: {{ review.issue_counts.medium }}">
+            {{ review.issue_counts.medium }}
+        </div>
+        {% endif %}
+        {% if review.issue_counts.low > 0 %}
+        <div class="severity-bar__segment severity-bar__segment--low"
+             style="flex: {{ review.issue_counts.low }};"
+             title="Low: {{ review.issue_counts.low }}">
+            {{ review.issue_counts.low }}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="severity-legend">
+        {% if review.issue_counts.critical > 0 %}
+        <span class="severity-legend__item">
+            <span class="severity-dot severity-dot--critical"></span>
+            Critical: {{ review.issue_counts.critical }}
+        </span>
+        {% endif %}
+        {% if review.issue_counts.high > 0 %}
+        <span class="severity-legend__item">
+            <span class="severity-dot severity-dot--high"></span>
+            High: {{ review.issue_counts.high }}
+        </span>
+        {% endif %}
+        {% if review.issue_counts.medium > 0 %}
+        <span class="severity-legend__item">
+            <span class="severity-dot severity-dot--medium"></span>
+            Medium: {{ review.issue_counts.medium }}
+        </span>
+        {% endif %}
+        {% if review.issue_counts.low > 0 %}
+        <span class="severity-legend__item">
+            <span class="severity-dot severity-dot--low"></span>
+            Low: {{ review.issue_counts.low }}
+        </span>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<!-- Issue cards -->
+{% if review.issues %}
+<div class="issues-list">
+    <h2 class="issues-list__title">🔍 Detailed Findings</h2>
+    {% for issue in review.issues %}
+    <div class="issue-card issue-card--{{ issue.severity.value | lower }}" id="issue-{{ loop.index }}">
+        <div class="issue-card__header">
+            <div class="issue-card__badges">
+                <span class="badge badge--severity badge--{{ issue.severity.value | lower }}">
+                    {{ issue.severity.value }}
+                </span>
+                <span class="badge badge--category">
+                    {{ issue.category.value }}
+                </span>
+                {% if issue.line_number %}
+                <span class="badge badge--line">
+                    Line {{ issue.line_number }}
+                </span>
+                {% endif %}
+            </div>
+            <button class="issue-card__toggle" aria-label="Toggle issue details" onclick="this.closest('.issue-card').classList.toggle('collapsed')">
+                <span class="toggle-icon">▾</span>
+            </button>
+        </div>
+
+        <h3 class="issue-card__title">{{ issue.title }}</h3>
+
+        <div class="issue-card__body">
+            <div class="issue-card__section">
+                <h4 class="issue-card__label">Description</h4>
+                <p class="issue-card__description">{{ issue.description }}</p>
+            </div>
+
+            {% if issue.suggested_fix %}
+            <div class="issue-card__section">
+                <h4 class="issue-card__label">💡 Suggested Fix</h4>
+                <pre class="issue-card__fix"><code>{{ issue.suggested_fix }}</code></pre>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+{% if review.is_error %}
+<div class="no-issues">
+    <div class="no-issues__icon">⚠️</div>
+    <h2 class="no-issues__title" style="color: var(--severity-high);">Review Error</h2>
+    <p class="no-issues__text">{{ review.summary }}</p>
+    <a href="/" class="btn btn--primary" style="max-width: 250px; margin-top: 1.5rem;">Try Again</a>
+</div>
+{% else %}
+<div class="no-issues">
+    <div class="no-issues__icon">✅</div>
+    <h2 class="no-issues__title">No Issues Found</h2>
+    <p class="no-issues__text">{{ review.summary }}</p>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

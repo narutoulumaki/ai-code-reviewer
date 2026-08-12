@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}AI Code Reviewer — Paste Your Code{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1 class="hero__title">
+        Intelligent Code Reviews,<br>
+        <span class="hero__accent">Powered by AI</span>
+    </h1>
+    <p class="hero__subtitle">
+        Paste your code below and get an instant, structured review with
+        bug detection, security analysis, and actionable suggestions.
+    </p>
+</section>
+
+{% if error %}
+<div class="alert alert--error" role="alert">
+    <span class="alert__icon">⚠</span>
+    <span>{{ error }}</span>
+</div>
+{% endif %}
+
+<form id="review-form" class="review-form" action="/review" method="POST">
+    <div class="form-grid">
+        <!-- Code editor area -->
+        <div class="form-group form-group--code">
+            <label for="code-input" class="form-label">
+                <span class="form-label__icon">📝</span> Source Code
+            </label>
+            <div class="editor-wrapper" id="editor-wrapper">
+                <div class="editor-lines" id="editor-lines" aria-hidden="true"></div>
+                <textarea
+                    id="code-input"
+                    name="code"
+                    class="editor-textarea"
+                    placeholder="Paste your code here..."
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    required
+                >{{ submitted_code or '' }}</textarea>
+            </div>
+        </div>
+
+        <!-- Controls sidebar -->
+        <div class="form-controls">
+            <!-- Language selector -->
+            <div class="form-group">
+                <label for="language-select" class="form-label">
+                    <span class="form-label__icon">💻</span> Language
+                </label>
+                <div class="select-wrapper">
+                    <select id="language-select" name="language" class="form-select" required>
+                        {% for lang in languages %}
+                        <option value="{{ lang }}" {% if selected_language == lang %}selected{% endif %}>
+                            {{ lang }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <span class="select-arrow">▾</span>
+                </div>
+            </div>
+
+            <!-- Review depth selector -->
+            <div class="form-group">
+                <label class="form-label">
+                    <span class="form-label__icon">🔍</span> Review Depth
+                </label>
+                <div class="depth-options">
+                    {% for depth in depths %}
+                    <label class="depth-option" for="depth-{{ loop.index }}">
+                        <input
+                            type="radio"
+                            id="depth-{{ loop.index }}"
+                            name="review_depth"
+                            value="{{ depth }}"
+                            {% if (selected_depth == depth) or (not selected_depth and loop.index == 2) %}checked{% endif %}
+                            class="depth-option__input"
+                        >
+                        <span class="depth-option__card">
+                            {% if loop.index == 1 %}
+                            <span class="depth-option__icon">⚡</span>
+                            <span class="depth-option__name">Quick Scan</span>
+                            <span class="depth-option__desc">Critical issues only</span>
+                            {% elif loop.index == 2 %}
+                            <span class="depth-option__icon">🔎</span>
+                            <span class="depth-option__name">Standard Review</span>
+                            <span class="depth-option__desc">Balanced analysis</span>
+                            {% else %}
+                            <span class="depth-option__icon">🛡️</span>
+                            <span class="depth-option__name">Deep Audit</span>
+                            <span class="depth-option__desc">Exhaustive review</span>
+                            {% endif %}
+                        </span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" class="btn btn--primary" id="submit-btn">
+                <span class="btn__text">Analyze Code</span>
+                <span class="btn__loader" aria-hidden="true">
+                    <span class="spinner"></span>
+                    Analyzing...
+                </span>
+            </button>
+        </div>
+    </div>
+</form>
+{% endblock %}
