@@ -46,7 +46,7 @@ def post_pr_review(owner: str, repo: str, pull_number: int, review: ReviewRespon
 
     # Format the review into a Markdown string for the PR comment
     body_lines = [
-        f"## 🤖 AI Code Review",
+        f"## Automated Code Review",
         f"**Summary:** {review.summary}",
         f"\n**Total Issues:** {review.total_issues}",
     ]

@@ -1,16 +1,16 @@
 # AI Code Reviewer
 
-A portfolio-quality AI Code Reviewer powered by Google Gemini and FastAPI.
-It provides instant, structured code reviews with bug detection, security analysis, and actionable suggestions.
+A code review tool powered by Google Gemini and FastAPI. It provides structured code reviews, bug detection, and actionable suggestions.
 
 ## Features
 
-- **Multi-language support:** Python, JavaScript, Java, C++, Ruby.
-- **Review Depths:** Quick Scan, Standard Review, Deep Audit.
-- **Structured Output:** Predictable JSON structure via `google-genai` SDK schema enforcement.
-- **Modern UI:** Professional dark-themed interface with severity badges and syntax-highlighted fixes.
+- **Multi-language support:** Python, JavaScript, Java, C++, Ruby
+- **Review Depths:** Quick Scan, Standard Review, Deep Audit
+- **Structured Output:** Predictable JSON structure via `google-genai` SDK
+- **Modern UI:** Dark-themed interface with severity badges and syntax-highlighted fixes
 
 ## Project Structure
+
 
 - `app/main.py`: FastAPI server and routes.
 - `app/services/review_service.py`: Core Gemini integration and prompt engineering.

@@ -23,9 +23,7 @@ from app.models import (
 
 logger = logging.getLogger(__name__)
 
-# ---------------------------------------------------------------------------
 # Gemini client (singleton)
-# ---------------------------------------------------------------------------
 
 _client: genai.Client | None = None
 
@@ -38,9 +36,7 @@ def _get_client() -> genai.Client:
     return _client
 
 
-# ---------------------------------------------------------------------------
 # Language-specific review guidance
-# ---------------------------------------------------------------------------
 
 LANGUAGE_GUIDANCE: dict[str, str] = {
     "Python": (
@@ -101,9 +97,7 @@ LANGUAGE_GUIDANCE: dict[str, str] = {
     ),
 }
 
-# ---------------------------------------------------------------------------
 # Depth-specific instructions
-# ---------------------------------------------------------------------------
 
 DEPTH_INSTRUCTIONS: dict[str, str] = {
     "Quick Scan": (
@@ -138,9 +132,7 @@ DEPTH_INSTRUCTIONS: dict[str, str] = {
     ),
 }
 
-# ---------------------------------------------------------------------------
 # Prompt builder
-# ---------------------------------------------------------------------------
 
 
 def _build_prompt(
@@ -193,9 +185,7 @@ CODE TO REVIEW:
     return prompt
 
 
-# ---------------------------------------------------------------------------
 # Response schema for Gemini structured output
-# ---------------------------------------------------------------------------
 
 RESPONSE_SCHEMA = types.Schema(
     type=types.Type.OBJECT,
@@ -240,9 +230,7 @@ RESPONSE_SCHEMA = types.Schema(
 )
 
 
-# ---------------------------------------------------------------------------
 # Core review function
-# ---------------------------------------------------------------------------
 
 
 async def review_code(
@@ -302,9 +290,7 @@ async def review_code(
         return _error_response(f"An error occurred while contacting Gemini: {exc}")
 
 
-# ---------------------------------------------------------------------------
 # Helpers
-# ---------------------------------------------------------------------------
 
 
 def _validate_response(data: dict[str, Any]) -> ReviewResponse:
