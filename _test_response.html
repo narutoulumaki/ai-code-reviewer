@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered code reviewer using Google Gemini. Get instant, structured code reviews for Python, JavaScript, Java, C++, and Ruby.">
+    <title>Review Results — AI Code Reviewer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Ambient background glow -->
+    <div class="bg-glow bg-glow--1"></div>
+    <div class="bg-glow bg-glow--2"></div>
+
+    <header class="header">
+        <div class="container">
+            <a href="/" class="header__logo">
+                <span class="header__icon">⟨/⟩</span>
+                <span class="header__title">AI Code Reviewer</span>
+            </a>
+            <span class="header__badge">Powered by Gemini</span>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            
+<section class="results-header">
+    <div class="results-header__top">
+        <h1 class="results-header__title">Review Results</h1>
+        <div class="results-header__meta">
+            <span class="meta-badge meta-badge--lang">Python</span>
+            <span class="meta-badge meta-badge--depth">Standard Review</span>
+        </div>
+    </div>
+    <a href="/" class="btn btn--outline" id="review-another-btn">
+        ← Review Another
+    </a>
+</section>
+
+<!-- Summary card -->
+<div class="summary-card">
+    <div class="summary-card__header">
+        <h2 class="summary-card__title">📋 Summary</h2>
+        <span class="summary-card__total">
+            6 issues found
+        </span>
+    </div>
+    <p class="summary-card__text">The code contains several critical security vulnerabilities, including arbitrary code execution via eval() and SQL injection, alongside common Python anti-patterns such as mutable default arguments and unclosed file resources.</p>
+
+    
+    <div class="severity-bar">
+        
+        <div class="severity-bar__segment severity-bar__segment--critical"
+             style="flex: 1;"
+             title="Critical: 1">
+            1
+        </div>
+        
+        
+        <div class="severity-bar__segment severity-bar__segment--high"
+             style="flex: 2;"
+             title="High: 2">
+            2
+        </div>
+        
+        
+        <div class="severity-bar__segment severity-bar__segment--medium"
+             style="flex: 2;"
+             title="Medium: 2">
+            2
+        </div>
+        
+        
+        <div class="severity-bar__segment severity-bar__segment--low"
+             style="flex: 1;"
+             title="Low: 1">
+            1
+        </div>
+        
+    </div>
+
+    <div class="severity-legend">
+        
+        <span class="severity-legend__item">
+            <span class="severity-dot severity-dot--critical"></span>
+            Critical: 1
+        </span>
+        
+        
+        <span class="severity-legend__item">
+            <span class="severity-dot severity-dot--high"></span>
+            High: 2
+        </span>
+        
+        
+        <span class="severity-legend__item">
+            <span class="severity-dot severity-dot--medium"></span>
+            Medium: 2
+        </span>
+        
+        
+        <span class="severity-legend__item">
+            <span class="severity-dot severity-dot--low"></span>
+            Low: 1
+        </span>
+        
+    </div>
+    
+</div>
+
+<!-- Issue cards -->
+
+<div class="issues-list">
+    <h2 class="issues-list__title">🔍 Detailed Findings</h2>
+    
+    <div class="issue-card issue-card--critical" id="issue-1">
+        <div class="issue-card__header">
+            <div class="issue-card__badges">
+                <span class="badge badge--severity badge--critical">
+                    Critical
+                </span>
+                <span class="badge badge--category">
+                    Security
+                </span>
+                
+                <span class="badge badge--line">
+                    Line 19
+                </span>
+                
+            </div>
+            <button class="issue-card__toggle" aria-label="Toggle issue details" onclick="this.closest('.issue-card').classList.toggle('collapsed')">
+                <span class="toggle-icon">▾</span>
+            </button>
+        </div>
+
+        <h3 class="issue-card__title">Arbitrary Code Execution via eval()</h3>
+
+        <div class="issue-card__body">
+            <div class="issue-card__section">
+                <h4 class="issue-card__label">Description</h4>
+                <p class="issue-card__description">Using eval() with direct user input from input() allows arbitrary Python code execution, posing a severe security risk.</p>
+            </div>
+
+            
+            <div class="issue-card__section">
+                <h4 class="issue-card__label">💡 Suggested Fix</h4>
+                <pre class="issue-card__fix"><code>Avoid using eval(). If parsing simple literals is required, use ast.literal_eval() instead, or implement a safe custom parser.</code></pre>
+            </div>
+            
+        </div>
+    </div>
+    
+    <div class="issue-card issue-card--high" id="issue-2">
+        <div class="issue-card__header">
+            <div class="issue-card__badges">
+                <span class="badge badge--severity badge--high">
+                    High
+                </span>
+                <span class="badge badge--category">
+                    Security
+                </span>
+                
+                <span class="badge badge--line">
+                    Line 9
+                </span>
+                
+            </div>
+            <button class="issue-card__toggle" aria-label="Toggle issue details" onclick="this.closest('.issue-card').classList.toggle('collapsed')">
+                <span class="toggle-icon">▾</span>
+            </button>
+        </div>
+
+        <h3 class="issue-card__title">SQL Injection Vulnerability</h3>
+
+        <div class="issue-card__body">
+            <div class="issue-card__section">
+                <h4 class="issue-card__label">Description</h4>
+                <p class="issue-card__description">Constructing SQL queries using string concatenation with user-supplied parameters allows attackers to manipulate the query structure and execute arbitrary SQL commands.</p>
+            </div>
+
+            
+            <div class="issue-card__section">
+                <h4 class="issue-card__label">💡 Suggested Fix</h4>
+                <pre class="issue-card__fix"><code>Use parameterized queries or an ORM. For example: execute_query(&#39;SELECT * FROM users WHERE id = %s&#39;, (id,))</code></pre>
+            </div>
+            
+        </div>
+    </div>
+    
+    <div class="issue-card issue-card--high" id="issue-3">
+        <div class="issue-card__header">
+            <div class="issue-card__badges">
+                <span class="badge badge--severity badge--high">
+                    High
+                </span>
+                <span class="badge badge--category">
+                    Security
+                </span>
+                
+                <span class="badge badge--line">
+                    Line 12
+                </span>
+                
+            </div>
+            <button class="issue-card__toggle" aria-label="Toggle issue details" onclick="this.closest('.issue-card').classList.toggle('collapsed')">
+                <span class="toggle-icon">▾</span>
+            </button>
+        </div>
+
+        <h3 class="issue-card__title">Hardcoded Credentials</h3>
+
+        <div class="issue-card__body">
+            <div class="issue-card__section">
+                <h4 class="issue-card__label">Description</h4>
+                <p class="issue-card__description">Storing sensitive credentials like passwords in plain text within the source code exposes them to unauthorized access and version control leaks.</p>
+            </div>
+
+            
+            <div class="issue-card__section">
+                <h4 class="issue-card__label">💡 Suggested Fix</h4>
+                <pre class="issue-card__fix"><code>Retrieve credentials from environment variables or a secure secrets manager instead of hardcoding them.</code></pre>
+            </div>
+            
+        </div>
+    </div>
+    
+    <div class="issue-card issue-card--medium" id="issue-4">
+        <div class="issue-card__header">
+            <div class="issue-card__badges">
+                <span class="badge badge--severity badge--medium">
+                    Medium
+                </span>
+                <span class="badge badge--category">
+                    Bug
+                </span>
+                
+                <span class="badge badge--line">
+                    Line 4
+                </span>
+                
+            </div>
+            <button class="issue-card__toggle" aria-label="Toggle issue details" onclick="this.closest('.issue-card').classList.toggle('collapsed')">
+                <span class="toggle-icon">▾</span>
+            </button>
+        </div>
+
+        <h3 class="issue-card__title">Mutable Default Argument</h3>
+
+        <div class="issue-card__body">
+            <div class="issue-card__section">
+                <h4 class="issue-card__label">Description</h4>
+                <p class="issue-card__description">Using a mutable default argument like a list ([]) means the default value is evaluated once when the function is defined, sharing the same list instance across all calls.</p>
+            </div>
+
+            
+            <div class="issue-card__section">
+                <h4 class="issue-card__label">💡 Suggested Fix</h4>
+                <pre class="issue-card__fix"><code>Use None as the default value and initialize the list inside the function: def process_data(items=None): if items is None: items = []</code></pre>
+            </div>
+            
+        </div>
+    </div>
+    
+    <div class="issue-card issue-card--medium" id="issue-5">
+        <div class="issue-card__header">
+            <div class="issue-card__badges">
+                <span class="badge badge--severity badge--medium">
+                    Medium
+                </span>
+                <span class="badge badge--category">
+                    Code Quality
+                </span>
+                
+                <span class="badge badge--line">
+                    Line 15
+                </span>
+                
+            </div>
+            <button class="issue-card__toggle" aria-label="Toggle issue details" onclick="this.closest('.issue-card').classList.toggle('collapsed')">
+                <span class="toggle-icon">▾</span>
+            </button>
+        </div>
+
+        <h3 class="issue-card__title">Resource Leak (Unclosed File)</h3>
+
+        <div class="issue-card__body">
+            <div class="issue-card__section">
+                <h4 class="issue-card__label">Description</h4>
+                <p class="issue-card__description">Opening a file without ensuring it is closed can lead to resource leaks if an error occurs during execution or if the file handle is not garbage collected promptly.</p>
+            </div>
+
+            
+            <div class="issue-card__section">
+                <h4 class="issue-card__label">💡 Suggested Fix</h4>
+                <pre class="issue-card__fix"><code>Use a context manager (with statement) to guarantee the file is closed: with open(path) as f: return f.read()</code></pre>
+            </div>
+            
+        </div>
+    </div>
+    
+    <div class="issue-card issue-card--low" id="issue-6">
+        <div class="issue-card__header">
+            <div class="issue-card__badges">
+                <span class="badge badge--severity badge--low">
+                    Low
+                </span>
+                <span class="badge badge--category">
+                    Style
+                </span>
+                
+                <span class="badge badge--line">
+                    Line 1
+                </span>
+                
+            </div>
+            <button class="issue-card__toggle" aria-label="Toggle issue details" onclick="this.closest('.issue-card').classList.toggle('collapsed')">
+                <span class="toggle-icon">▾</span>
+            </button>
+        </div>
+
+        <h3 class="issue-card__title">Unused Imports</h3>
+
+        <div class="issue-card__body">
+            <div class="issue-card__section">
+                <h4 class="issue-card__label">Description</h4>
+                <p class="issue-card__description">The modules &#39;pickle&#39; and &#39;os&#39; are imported but never used in the script, which clutters the namespace.</p>
+            </div>
+
+            
+            <div class="issue-card__section">
+                <h4 class="issue-card__label">💡 Suggested Fix</h4>
+                <pre class="issue-card__fix"><code>Remove &#39;import pickle&#39; and &#39;import os&#39; from the top of the file.</code></pre>
+            </div>
+            
+        </div>
+    </div>
+    
+</div>
+
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 AI Code Reviewer &middot; Built with FastAPI &amp; Google Gemini</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    
+</body>
+</html>
