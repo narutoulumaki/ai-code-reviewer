@@ -12,20 +12,14 @@ from fastapi.templating import Jinja2Templates
 from app.models import SUPPORTED_LANGUAGES, ReviewDepth
 from app.services.review_service import review_code
 
-# ---------------------------------------------------------------------------
 # Logging
-# ---------------------------------------------------------------------------
-
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s  %(levelname)-8s  %(name)s  %(message)s",
 )
 logger = logging.getLogger(__name__)
 
-# ---------------------------------------------------------------------------
 # App setup
-# ---------------------------------------------------------------------------
-
 BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(
@@ -38,9 +32,7 @@ app = FastAPI(
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=BASE_DIR / "templates")
 
-# ---------------------------------------------------------------------------
 # Routes
-# ---------------------------------------------------------------------------
 
 from app.routers import github
 app.include_router(github.router)
